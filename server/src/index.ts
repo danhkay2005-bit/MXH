@@ -26,7 +26,7 @@ io.on("connection", (socket: Socket) => {
   const userId = socket.handshake.query.userId as string;
 
   if (userId) {
-    socket.join(userId);  // Mỗi user sẽ join vào room riêng với ID của họ
+    socket.join(userId);                        // Mỗi user sẽ join vào room riêng với ID của họ
     console.log(`🔌 ${userId} connected`);
   }
 

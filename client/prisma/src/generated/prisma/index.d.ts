@@ -73,6 +73,11 @@ export type BaivietReport = $Result.DefaultSelection<Prisma.$BaivietReportPayloa
  * 
  */
 export type SanPham = $Result.DefaultSelection<Prisma.$SanPhamPayload>
+/**
+ * Model LoaiSanPham
+ * 
+ */
+export type LoaiSanPham = $Result.DefaultSelection<Prisma.$LoaiSanPhamPayload>
 
 /**
  * ##  Prisma Client ʲˢ
@@ -318,6 +323,16 @@ export class PrismaClient<
     * ```
     */
   get sanPham(): Prisma.SanPhamDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.loaiSanPham`: Exposes CRUD operations for the **LoaiSanPham** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more LoaiSanPhams
+    * const loaiSanPhams = await prisma.loaiSanPham.findMany()
+    * ```
+    */
+  get loaiSanPham(): Prisma.LoaiSanPhamDelegate<ExtArgs, ClientOptions>;
 }
 
 export namespace Prisma {
@@ -769,7 +784,8 @@ export namespace Prisma {
     Chude: 'Chude',
     TinNhan: 'TinNhan',
     BaivietReport: 'BaivietReport',
-    SanPham: 'SanPham'
+    SanPham: 'SanPham',
+    LoaiSanPham: 'LoaiSanPham'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -788,7 +804,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "user" | "binhluan" | "theodoi" | "baiviet" | "phuongTien" | "yeuthichBaiviet" | "yeuthichPhuongTien" | "thongbao" | "chude" | "tinNhan" | "baivietReport" | "sanPham"
+      modelProps: "user" | "binhluan" | "theodoi" | "baiviet" | "phuongTien" | "yeuthichBaiviet" | "yeuthichPhuongTien" | "thongbao" | "chude" | "tinNhan" | "baivietReport" | "sanPham" | "loaiSanPham"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -1584,6 +1600,72 @@ export namespace Prisma {
           }
         }
       }
+      LoaiSanPham: {
+        payload: Prisma.$LoaiSanPhamPayload<ExtArgs>
+        fields: Prisma.LoaiSanPhamFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.LoaiSanPhamFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LoaiSanPhamPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.LoaiSanPhamFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LoaiSanPhamPayload>
+          }
+          findFirst: {
+            args: Prisma.LoaiSanPhamFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LoaiSanPhamPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.LoaiSanPhamFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LoaiSanPhamPayload>
+          }
+          findMany: {
+            args: Prisma.LoaiSanPhamFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LoaiSanPhamPayload>[]
+          }
+          create: {
+            args: Prisma.LoaiSanPhamCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LoaiSanPhamPayload>
+          }
+          createMany: {
+            args: Prisma.LoaiSanPhamCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          delete: {
+            args: Prisma.LoaiSanPhamDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LoaiSanPhamPayload>
+          }
+          update: {
+            args: Prisma.LoaiSanPhamUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LoaiSanPhamPayload>
+          }
+          deleteMany: {
+            args: Prisma.LoaiSanPhamDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.LoaiSanPhamUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.LoaiSanPhamUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LoaiSanPhamPayload>
+          }
+          aggregate: {
+            args: Prisma.LoaiSanPhamAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateLoaiSanPham>
+          }
+          groupBy: {
+            args: Prisma.LoaiSanPhamGroupByArgs<ExtArgs>
+            result: $Utils.Optional<LoaiSanPhamGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.LoaiSanPhamCountArgs<ExtArgs>
+            result: $Utils.Optional<LoaiSanPhamCountAggregateOutputType> | number
+          }
+        }
+      }
     }
   } & {
     other: {
@@ -1680,6 +1762,7 @@ export namespace Prisma {
     tinNhan?: TinNhanOmit
     baivietReport?: BaivietReportOmit
     sanPham?: SanPhamOmit
+    loaiSanPham?: LoaiSanPhamOmit
   }
 
   /* Types for Logging */
@@ -2158,6 +2241,37 @@ export namespace Prisma {
    */
   export type SanPhamCountOutputTypeCountPhuongtienArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: PhuongTienWhereInput
+  }
+
+
+  /**
+   * Count Type LoaiSanPhamCountOutputType
+   */
+
+  export type LoaiSanPhamCountOutputType = {
+    sanPham: number
+  }
+
+  export type LoaiSanPhamCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    sanPham?: boolean | LoaiSanPhamCountOutputTypeCountSanPhamArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * LoaiSanPhamCountOutputType without action
+   */
+  export type LoaiSanPhamCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LoaiSanPhamCountOutputType
+     */
+    select?: LoaiSanPhamCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * LoaiSanPhamCountOutputType without action
+   */
+  export type LoaiSanPhamCountOutputTypeCountSanPhamArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: SanPhamWhereInput
   }
 
 
@@ -14079,6 +14193,7 @@ export namespace Prisma {
     ngaycapnhat?: boolean
     trangthai?: boolean
     nguoiban?: boolean | UserDefaultArgs<ExtArgs>
+    loai?: boolean | LoaiSanPhamDefaultArgs<ExtArgs>
     phuongtien?: boolean | SanPham$phuongtienArgs<ExtArgs>
     _count?: boolean | SanPhamCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["sanPham"]>
@@ -14101,6 +14216,7 @@ export namespace Prisma {
   export type SanPhamOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "ten" | "mota" | "gia" | "hinhanh" | "loaiID" | "nguoibanID" | "ngaytao" | "ngaycapnhat" | "trangthai", ExtArgs["result"]["sanPham"]>
   export type SanPhamInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     nguoiban?: boolean | UserDefaultArgs<ExtArgs>
+    loai?: boolean | LoaiSanPhamDefaultArgs<ExtArgs>
     phuongtien?: boolean | SanPham$phuongtienArgs<ExtArgs>
     _count?: boolean | SanPhamCountOutputTypeDefaultArgs<ExtArgs>
   }
@@ -14109,6 +14225,7 @@ export namespace Prisma {
     name: "SanPham"
     objects: {
       nguoiban: Prisma.$UserPayload<ExtArgs>
+      loai: Prisma.$LoaiSanPhamPayload<ExtArgs>
       phuongtien: Prisma.$PhuongTienPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
@@ -14463,6 +14580,7 @@ export namespace Prisma {
   export interface Prisma__SanPhamClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     nguoiban<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    loai<T extends LoaiSanPhamDefaultArgs<ExtArgs> = {}>(args?: Subset<T, LoaiSanPhamDefaultArgs<ExtArgs>>): Prisma__LoaiSanPhamClient<$Result.GetResult<Prisma.$LoaiSanPhamPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     phuongtien<T extends SanPham$phuongtienArgs<ExtArgs> = {}>(args?: Subset<T, SanPham$phuongtienArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PhuongTienPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -14888,6 +15006,961 @@ export namespace Prisma {
 
 
   /**
+   * Model LoaiSanPham
+   */
+
+  export type AggregateLoaiSanPham = {
+    _count: LoaiSanPhamCountAggregateOutputType | null
+    _avg: LoaiSanPhamAvgAggregateOutputType | null
+    _sum: LoaiSanPhamSumAggregateOutputType | null
+    _min: LoaiSanPhamMinAggregateOutputType | null
+    _max: LoaiSanPhamMaxAggregateOutputType | null
+  }
+
+  export type LoaiSanPhamAvgAggregateOutputType = {
+    id: number | null
+  }
+
+  export type LoaiSanPhamSumAggregateOutputType = {
+    id: number | null
+  }
+
+  export type LoaiSanPhamMinAggregateOutputType = {
+    id: number | null
+    ten: string | null
+  }
+
+  export type LoaiSanPhamMaxAggregateOutputType = {
+    id: number | null
+    ten: string | null
+  }
+
+  export type LoaiSanPhamCountAggregateOutputType = {
+    id: number
+    ten: number
+    _all: number
+  }
+
+
+  export type LoaiSanPhamAvgAggregateInputType = {
+    id?: true
+  }
+
+  export type LoaiSanPhamSumAggregateInputType = {
+    id?: true
+  }
+
+  export type LoaiSanPhamMinAggregateInputType = {
+    id?: true
+    ten?: true
+  }
+
+  export type LoaiSanPhamMaxAggregateInputType = {
+    id?: true
+    ten?: true
+  }
+
+  export type LoaiSanPhamCountAggregateInputType = {
+    id?: true
+    ten?: true
+    _all?: true
+  }
+
+  export type LoaiSanPhamAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which LoaiSanPham to aggregate.
+     */
+    where?: LoaiSanPhamWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of LoaiSanPhams to fetch.
+     */
+    orderBy?: LoaiSanPhamOrderByWithRelationInput | LoaiSanPhamOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: LoaiSanPhamWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` LoaiSanPhams from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` LoaiSanPhams.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned LoaiSanPhams
+    **/
+    _count?: true | LoaiSanPhamCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: LoaiSanPhamAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: LoaiSanPhamSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: LoaiSanPhamMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: LoaiSanPhamMaxAggregateInputType
+  }
+
+  export type GetLoaiSanPhamAggregateType<T extends LoaiSanPhamAggregateArgs> = {
+        [P in keyof T & keyof AggregateLoaiSanPham]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateLoaiSanPham[P]>
+      : GetScalarType<T[P], AggregateLoaiSanPham[P]>
+  }
+
+
+
+
+  export type LoaiSanPhamGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: LoaiSanPhamWhereInput
+    orderBy?: LoaiSanPhamOrderByWithAggregationInput | LoaiSanPhamOrderByWithAggregationInput[]
+    by: LoaiSanPhamScalarFieldEnum[] | LoaiSanPhamScalarFieldEnum
+    having?: LoaiSanPhamScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: LoaiSanPhamCountAggregateInputType | true
+    _avg?: LoaiSanPhamAvgAggregateInputType
+    _sum?: LoaiSanPhamSumAggregateInputType
+    _min?: LoaiSanPhamMinAggregateInputType
+    _max?: LoaiSanPhamMaxAggregateInputType
+  }
+
+  export type LoaiSanPhamGroupByOutputType = {
+    id: number
+    ten: string
+    _count: LoaiSanPhamCountAggregateOutputType | null
+    _avg: LoaiSanPhamAvgAggregateOutputType | null
+    _sum: LoaiSanPhamSumAggregateOutputType | null
+    _min: LoaiSanPhamMinAggregateOutputType | null
+    _max: LoaiSanPhamMaxAggregateOutputType | null
+  }
+
+  type GetLoaiSanPhamGroupByPayload<T extends LoaiSanPhamGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<LoaiSanPhamGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof LoaiSanPhamGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], LoaiSanPhamGroupByOutputType[P]>
+            : GetScalarType<T[P], LoaiSanPhamGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type LoaiSanPhamSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    ten?: boolean
+    sanPham?: boolean | LoaiSanPham$sanPhamArgs<ExtArgs>
+    _count?: boolean | LoaiSanPhamCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["loaiSanPham"]>
+
+
+
+  export type LoaiSanPhamSelectScalar = {
+    id?: boolean
+    ten?: boolean
+  }
+
+  export type LoaiSanPhamOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "ten", ExtArgs["result"]["loaiSanPham"]>
+  export type LoaiSanPhamInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    sanPham?: boolean | LoaiSanPham$sanPhamArgs<ExtArgs>
+    _count?: boolean | LoaiSanPhamCountOutputTypeDefaultArgs<ExtArgs>
+  }
+
+  export type $LoaiSanPhamPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "LoaiSanPham"
+    objects: {
+      sanPham: Prisma.$SanPhamPayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: number
+      ten: string
+    }, ExtArgs["result"]["loaiSanPham"]>
+    composites: {}
+  }
+
+  type LoaiSanPhamGetPayload<S extends boolean | null | undefined | LoaiSanPhamDefaultArgs> = $Result.GetResult<Prisma.$LoaiSanPhamPayload, S>
+
+  type LoaiSanPhamCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<LoaiSanPhamFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: LoaiSanPhamCountAggregateInputType | true
+    }
+
+  export interface LoaiSanPhamDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['LoaiSanPham'], meta: { name: 'LoaiSanPham' } }
+    /**
+     * Find zero or one LoaiSanPham that matches the filter.
+     * @param {LoaiSanPhamFindUniqueArgs} args - Arguments to find a LoaiSanPham
+     * @example
+     * // Get one LoaiSanPham
+     * const loaiSanPham = await prisma.loaiSanPham.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends LoaiSanPhamFindUniqueArgs>(args: SelectSubset<T, LoaiSanPhamFindUniqueArgs<ExtArgs>>): Prisma__LoaiSanPhamClient<$Result.GetResult<Prisma.$LoaiSanPhamPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one LoaiSanPham that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {LoaiSanPhamFindUniqueOrThrowArgs} args - Arguments to find a LoaiSanPham
+     * @example
+     * // Get one LoaiSanPham
+     * const loaiSanPham = await prisma.loaiSanPham.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends LoaiSanPhamFindUniqueOrThrowArgs>(args: SelectSubset<T, LoaiSanPhamFindUniqueOrThrowArgs<ExtArgs>>): Prisma__LoaiSanPhamClient<$Result.GetResult<Prisma.$LoaiSanPhamPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first LoaiSanPham that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LoaiSanPhamFindFirstArgs} args - Arguments to find a LoaiSanPham
+     * @example
+     * // Get one LoaiSanPham
+     * const loaiSanPham = await prisma.loaiSanPham.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends LoaiSanPhamFindFirstArgs>(args?: SelectSubset<T, LoaiSanPhamFindFirstArgs<ExtArgs>>): Prisma__LoaiSanPhamClient<$Result.GetResult<Prisma.$LoaiSanPhamPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first LoaiSanPham that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LoaiSanPhamFindFirstOrThrowArgs} args - Arguments to find a LoaiSanPham
+     * @example
+     * // Get one LoaiSanPham
+     * const loaiSanPham = await prisma.loaiSanPham.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends LoaiSanPhamFindFirstOrThrowArgs>(args?: SelectSubset<T, LoaiSanPhamFindFirstOrThrowArgs<ExtArgs>>): Prisma__LoaiSanPhamClient<$Result.GetResult<Prisma.$LoaiSanPhamPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more LoaiSanPhams that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LoaiSanPhamFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all LoaiSanPhams
+     * const loaiSanPhams = await prisma.loaiSanPham.findMany()
+     * 
+     * // Get first 10 LoaiSanPhams
+     * const loaiSanPhams = await prisma.loaiSanPham.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const loaiSanPhamWithIdOnly = await prisma.loaiSanPham.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends LoaiSanPhamFindManyArgs>(args?: SelectSubset<T, LoaiSanPhamFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LoaiSanPhamPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a LoaiSanPham.
+     * @param {LoaiSanPhamCreateArgs} args - Arguments to create a LoaiSanPham.
+     * @example
+     * // Create one LoaiSanPham
+     * const LoaiSanPham = await prisma.loaiSanPham.create({
+     *   data: {
+     *     // ... data to create a LoaiSanPham
+     *   }
+     * })
+     * 
+     */
+    create<T extends LoaiSanPhamCreateArgs>(args: SelectSubset<T, LoaiSanPhamCreateArgs<ExtArgs>>): Prisma__LoaiSanPhamClient<$Result.GetResult<Prisma.$LoaiSanPhamPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many LoaiSanPhams.
+     * @param {LoaiSanPhamCreateManyArgs} args - Arguments to create many LoaiSanPhams.
+     * @example
+     * // Create many LoaiSanPhams
+     * const loaiSanPham = await prisma.loaiSanPham.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends LoaiSanPhamCreateManyArgs>(args?: SelectSubset<T, LoaiSanPhamCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Delete a LoaiSanPham.
+     * @param {LoaiSanPhamDeleteArgs} args - Arguments to delete one LoaiSanPham.
+     * @example
+     * // Delete one LoaiSanPham
+     * const LoaiSanPham = await prisma.loaiSanPham.delete({
+     *   where: {
+     *     // ... filter to delete one LoaiSanPham
+     *   }
+     * })
+     * 
+     */
+    delete<T extends LoaiSanPhamDeleteArgs>(args: SelectSubset<T, LoaiSanPhamDeleteArgs<ExtArgs>>): Prisma__LoaiSanPhamClient<$Result.GetResult<Prisma.$LoaiSanPhamPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one LoaiSanPham.
+     * @param {LoaiSanPhamUpdateArgs} args - Arguments to update one LoaiSanPham.
+     * @example
+     * // Update one LoaiSanPham
+     * const loaiSanPham = await prisma.loaiSanPham.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends LoaiSanPhamUpdateArgs>(args: SelectSubset<T, LoaiSanPhamUpdateArgs<ExtArgs>>): Prisma__LoaiSanPhamClient<$Result.GetResult<Prisma.$LoaiSanPhamPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more LoaiSanPhams.
+     * @param {LoaiSanPhamDeleteManyArgs} args - Arguments to filter LoaiSanPhams to delete.
+     * @example
+     * // Delete a few LoaiSanPhams
+     * const { count } = await prisma.loaiSanPham.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends LoaiSanPhamDeleteManyArgs>(args?: SelectSubset<T, LoaiSanPhamDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more LoaiSanPhams.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LoaiSanPhamUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many LoaiSanPhams
+     * const loaiSanPham = await prisma.loaiSanPham.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends LoaiSanPhamUpdateManyArgs>(args: SelectSubset<T, LoaiSanPhamUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one LoaiSanPham.
+     * @param {LoaiSanPhamUpsertArgs} args - Arguments to update or create a LoaiSanPham.
+     * @example
+     * // Update or create a LoaiSanPham
+     * const loaiSanPham = await prisma.loaiSanPham.upsert({
+     *   create: {
+     *     // ... data to create a LoaiSanPham
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the LoaiSanPham we want to update
+     *   }
+     * })
+     */
+    upsert<T extends LoaiSanPhamUpsertArgs>(args: SelectSubset<T, LoaiSanPhamUpsertArgs<ExtArgs>>): Prisma__LoaiSanPhamClient<$Result.GetResult<Prisma.$LoaiSanPhamPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of LoaiSanPhams.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LoaiSanPhamCountArgs} args - Arguments to filter LoaiSanPhams to count.
+     * @example
+     * // Count the number of LoaiSanPhams
+     * const count = await prisma.loaiSanPham.count({
+     *   where: {
+     *     // ... the filter for the LoaiSanPhams we want to count
+     *   }
+     * })
+    **/
+    count<T extends LoaiSanPhamCountArgs>(
+      args?: Subset<T, LoaiSanPhamCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], LoaiSanPhamCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a LoaiSanPham.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LoaiSanPhamAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends LoaiSanPhamAggregateArgs>(args: Subset<T, LoaiSanPhamAggregateArgs>): Prisma.PrismaPromise<GetLoaiSanPhamAggregateType<T>>
+
+    /**
+     * Group by LoaiSanPham.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LoaiSanPhamGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends LoaiSanPhamGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: LoaiSanPhamGroupByArgs['orderBy'] }
+        : { orderBy?: LoaiSanPhamGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, LoaiSanPhamGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetLoaiSanPhamGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the LoaiSanPham model
+   */
+  readonly fields: LoaiSanPhamFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for LoaiSanPham.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__LoaiSanPhamClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    sanPham<T extends LoaiSanPham$sanPhamArgs<ExtArgs> = {}>(args?: Subset<T, LoaiSanPham$sanPhamArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SanPhamPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the LoaiSanPham model
+   */
+  interface LoaiSanPhamFieldRefs {
+    readonly id: FieldRef<"LoaiSanPham", 'Int'>
+    readonly ten: FieldRef<"LoaiSanPham", 'String'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * LoaiSanPham findUnique
+   */
+  export type LoaiSanPhamFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LoaiSanPham
+     */
+    select?: LoaiSanPhamSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LoaiSanPham
+     */
+    omit?: LoaiSanPhamOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LoaiSanPhamInclude<ExtArgs> | null
+    /**
+     * Filter, which LoaiSanPham to fetch.
+     */
+    where: LoaiSanPhamWhereUniqueInput
+  }
+
+  /**
+   * LoaiSanPham findUniqueOrThrow
+   */
+  export type LoaiSanPhamFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LoaiSanPham
+     */
+    select?: LoaiSanPhamSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LoaiSanPham
+     */
+    omit?: LoaiSanPhamOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LoaiSanPhamInclude<ExtArgs> | null
+    /**
+     * Filter, which LoaiSanPham to fetch.
+     */
+    where: LoaiSanPhamWhereUniqueInput
+  }
+
+  /**
+   * LoaiSanPham findFirst
+   */
+  export type LoaiSanPhamFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LoaiSanPham
+     */
+    select?: LoaiSanPhamSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LoaiSanPham
+     */
+    omit?: LoaiSanPhamOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LoaiSanPhamInclude<ExtArgs> | null
+    /**
+     * Filter, which LoaiSanPham to fetch.
+     */
+    where?: LoaiSanPhamWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of LoaiSanPhams to fetch.
+     */
+    orderBy?: LoaiSanPhamOrderByWithRelationInput | LoaiSanPhamOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for LoaiSanPhams.
+     */
+    cursor?: LoaiSanPhamWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` LoaiSanPhams from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` LoaiSanPhams.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of LoaiSanPhams.
+     */
+    distinct?: LoaiSanPhamScalarFieldEnum | LoaiSanPhamScalarFieldEnum[]
+  }
+
+  /**
+   * LoaiSanPham findFirstOrThrow
+   */
+  export type LoaiSanPhamFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LoaiSanPham
+     */
+    select?: LoaiSanPhamSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LoaiSanPham
+     */
+    omit?: LoaiSanPhamOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LoaiSanPhamInclude<ExtArgs> | null
+    /**
+     * Filter, which LoaiSanPham to fetch.
+     */
+    where?: LoaiSanPhamWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of LoaiSanPhams to fetch.
+     */
+    orderBy?: LoaiSanPhamOrderByWithRelationInput | LoaiSanPhamOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for LoaiSanPhams.
+     */
+    cursor?: LoaiSanPhamWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` LoaiSanPhams from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` LoaiSanPhams.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of LoaiSanPhams.
+     */
+    distinct?: LoaiSanPhamScalarFieldEnum | LoaiSanPhamScalarFieldEnum[]
+  }
+
+  /**
+   * LoaiSanPham findMany
+   */
+  export type LoaiSanPhamFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LoaiSanPham
+     */
+    select?: LoaiSanPhamSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LoaiSanPham
+     */
+    omit?: LoaiSanPhamOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LoaiSanPhamInclude<ExtArgs> | null
+    /**
+     * Filter, which LoaiSanPhams to fetch.
+     */
+    where?: LoaiSanPhamWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of LoaiSanPhams to fetch.
+     */
+    orderBy?: LoaiSanPhamOrderByWithRelationInput | LoaiSanPhamOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing LoaiSanPhams.
+     */
+    cursor?: LoaiSanPhamWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` LoaiSanPhams from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` LoaiSanPhams.
+     */
+    skip?: number
+    distinct?: LoaiSanPhamScalarFieldEnum | LoaiSanPhamScalarFieldEnum[]
+  }
+
+  /**
+   * LoaiSanPham create
+   */
+  export type LoaiSanPhamCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LoaiSanPham
+     */
+    select?: LoaiSanPhamSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LoaiSanPham
+     */
+    omit?: LoaiSanPhamOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LoaiSanPhamInclude<ExtArgs> | null
+    /**
+     * The data needed to create a LoaiSanPham.
+     */
+    data: XOR<LoaiSanPhamCreateInput, LoaiSanPhamUncheckedCreateInput>
+  }
+
+  /**
+   * LoaiSanPham createMany
+   */
+  export type LoaiSanPhamCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many LoaiSanPhams.
+     */
+    data: LoaiSanPhamCreateManyInput | LoaiSanPhamCreateManyInput[]
+  }
+
+  /**
+   * LoaiSanPham update
+   */
+  export type LoaiSanPhamUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LoaiSanPham
+     */
+    select?: LoaiSanPhamSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LoaiSanPham
+     */
+    omit?: LoaiSanPhamOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LoaiSanPhamInclude<ExtArgs> | null
+    /**
+     * The data needed to update a LoaiSanPham.
+     */
+    data: XOR<LoaiSanPhamUpdateInput, LoaiSanPhamUncheckedUpdateInput>
+    /**
+     * Choose, which LoaiSanPham to update.
+     */
+    where: LoaiSanPhamWhereUniqueInput
+  }
+
+  /**
+   * LoaiSanPham updateMany
+   */
+  export type LoaiSanPhamUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update LoaiSanPhams.
+     */
+    data: XOR<LoaiSanPhamUpdateManyMutationInput, LoaiSanPhamUncheckedUpdateManyInput>
+    /**
+     * Filter which LoaiSanPhams to update
+     */
+    where?: LoaiSanPhamWhereInput
+    /**
+     * Limit how many LoaiSanPhams to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * LoaiSanPham upsert
+   */
+  export type LoaiSanPhamUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LoaiSanPham
+     */
+    select?: LoaiSanPhamSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LoaiSanPham
+     */
+    omit?: LoaiSanPhamOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LoaiSanPhamInclude<ExtArgs> | null
+    /**
+     * The filter to search for the LoaiSanPham to update in case it exists.
+     */
+    where: LoaiSanPhamWhereUniqueInput
+    /**
+     * In case the LoaiSanPham found by the `where` argument doesn't exist, create a new LoaiSanPham with this data.
+     */
+    create: XOR<LoaiSanPhamCreateInput, LoaiSanPhamUncheckedCreateInput>
+    /**
+     * In case the LoaiSanPham was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<LoaiSanPhamUpdateInput, LoaiSanPhamUncheckedUpdateInput>
+  }
+
+  /**
+   * LoaiSanPham delete
+   */
+  export type LoaiSanPhamDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LoaiSanPham
+     */
+    select?: LoaiSanPhamSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LoaiSanPham
+     */
+    omit?: LoaiSanPhamOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LoaiSanPhamInclude<ExtArgs> | null
+    /**
+     * Filter which LoaiSanPham to delete.
+     */
+    where: LoaiSanPhamWhereUniqueInput
+  }
+
+  /**
+   * LoaiSanPham deleteMany
+   */
+  export type LoaiSanPhamDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which LoaiSanPhams to delete
+     */
+    where?: LoaiSanPhamWhereInput
+    /**
+     * Limit how many LoaiSanPhams to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * LoaiSanPham.sanPham
+   */
+  export type LoaiSanPham$sanPhamArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SanPham
+     */
+    select?: SanPhamSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SanPham
+     */
+    omit?: SanPhamOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SanPhamInclude<ExtArgs> | null
+    where?: SanPhamWhereInput
+    orderBy?: SanPhamOrderByWithRelationInput | SanPhamOrderByWithRelationInput[]
+    cursor?: SanPhamWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: SanPhamScalarFieldEnum | SanPhamScalarFieldEnum[]
+  }
+
+  /**
+   * LoaiSanPham without action
+   */
+  export type LoaiSanPhamDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LoaiSanPham
+     */
+    select?: LoaiSanPhamSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LoaiSanPham
+     */
+    omit?: LoaiSanPhamOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LoaiSanPhamInclude<ExtArgs> | null
+  }
+
+
+  /**
    * Enums
    */
 
@@ -15051,6 +16124,14 @@ export namespace Prisma {
   };
 
   export type SanPhamScalarFieldEnum = (typeof SanPhamScalarFieldEnum)[keyof typeof SanPhamScalarFieldEnum]
+
+
+  export const LoaiSanPhamScalarFieldEnum: {
+    id: 'id',
+    ten: 'ten'
+  };
+
+  export type LoaiSanPhamScalarFieldEnum = (typeof LoaiSanPhamScalarFieldEnum)[keyof typeof LoaiSanPhamScalarFieldEnum]
 
 
   export const SortOrder: {
@@ -15939,6 +17020,7 @@ export namespace Prisma {
     ngaycapnhat?: DateTimeFilter<"SanPham"> | Date | string
     trangthai?: StringFilter<"SanPham"> | string
     nguoiban?: XOR<UserScalarRelationFilter, UserWhereInput>
+    loai?: XOR<LoaiSanPhamScalarRelationFilter, LoaiSanPhamWhereInput>
     phuongtien?: PhuongTienListRelationFilter
   }
 
@@ -15954,6 +17036,7 @@ export namespace Prisma {
     ngaycapnhat?: SortOrder
     trangthai?: SortOrder
     nguoiban?: UserOrderByWithRelationInput
+    loai?: LoaiSanPhamOrderByWithRelationInput
     phuongtien?: PhuongTienOrderByRelationAggregateInput
   }
 
@@ -15972,6 +17055,7 @@ export namespace Prisma {
     ngaycapnhat?: DateTimeFilter<"SanPham"> | Date | string
     trangthai?: StringFilter<"SanPham"> | string
     nguoiban?: XOR<UserScalarRelationFilter, UserWhereInput>
+    loai?: XOR<LoaiSanPhamScalarRelationFilter, LoaiSanPhamWhereInput>
     phuongtien?: PhuongTienListRelationFilter
   }, "id">
 
@@ -16007,6 +17091,48 @@ export namespace Prisma {
     ngaytao?: DateTimeWithAggregatesFilter<"SanPham"> | Date | string
     ngaycapnhat?: DateTimeWithAggregatesFilter<"SanPham"> | Date | string
     trangthai?: StringWithAggregatesFilter<"SanPham"> | string
+  }
+
+  export type LoaiSanPhamWhereInput = {
+    AND?: LoaiSanPhamWhereInput | LoaiSanPhamWhereInput[]
+    OR?: LoaiSanPhamWhereInput[]
+    NOT?: LoaiSanPhamWhereInput | LoaiSanPhamWhereInput[]
+    id?: IntFilter<"LoaiSanPham"> | number
+    ten?: StringFilter<"LoaiSanPham"> | string
+    sanPham?: SanPhamListRelationFilter
+  }
+
+  export type LoaiSanPhamOrderByWithRelationInput = {
+    id?: SortOrder
+    ten?: SortOrder
+    sanPham?: SanPhamOrderByRelationAggregateInput
+  }
+
+  export type LoaiSanPhamWhereUniqueInput = Prisma.AtLeast<{
+    id?: number
+    ten?: string
+    AND?: LoaiSanPhamWhereInput | LoaiSanPhamWhereInput[]
+    OR?: LoaiSanPhamWhereInput[]
+    NOT?: LoaiSanPhamWhereInput | LoaiSanPhamWhereInput[]
+    sanPham?: SanPhamListRelationFilter
+  }, "id" | "ten">
+
+  export type LoaiSanPhamOrderByWithAggregationInput = {
+    id?: SortOrder
+    ten?: SortOrder
+    _count?: LoaiSanPhamCountOrderByAggregateInput
+    _avg?: LoaiSanPhamAvgOrderByAggregateInput
+    _max?: LoaiSanPhamMaxOrderByAggregateInput
+    _min?: LoaiSanPhamMinOrderByAggregateInput
+    _sum?: LoaiSanPhamSumOrderByAggregateInput
+  }
+
+  export type LoaiSanPhamScalarWhereWithAggregatesInput = {
+    AND?: LoaiSanPhamScalarWhereWithAggregatesInput | LoaiSanPhamScalarWhereWithAggregatesInput[]
+    OR?: LoaiSanPhamScalarWhereWithAggregatesInput[]
+    NOT?: LoaiSanPhamScalarWhereWithAggregatesInput | LoaiSanPhamScalarWhereWithAggregatesInput[]
+    id?: IntWithAggregatesFilter<"LoaiSanPham"> | number
+    ten?: StringWithAggregatesFilter<"LoaiSanPham"> | string
   }
 
   export type UserCreateInput = {
@@ -16753,11 +17879,11 @@ export namespace Prisma {
     mota?: string | null
     gia: Decimal | DecimalJsLike | number | string
     hinhanh?: string | null
-    loaiID: number
     ngaytao?: Date | string
     ngaycapnhat?: Date | string
     trangthai?: string
     nguoiban: UserCreateNestedOneWithoutSanPhamInput
+    loai: LoaiSanPhamCreateNestedOneWithoutSanPhamInput
     phuongtien?: PhuongTienCreateNestedManyWithoutSanphamInput
   }
 
@@ -16780,11 +17906,11 @@ export namespace Prisma {
     mota?: NullableStringFieldUpdateOperationsInput | string | null
     gia?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     hinhanh?: NullableStringFieldUpdateOperationsInput | string | null
-    loaiID?: IntFieldUpdateOperationsInput | number
     ngaytao?: DateTimeFieldUpdateOperationsInput | Date | string
     ngaycapnhat?: DateTimeFieldUpdateOperationsInput | Date | string
     trangthai?: StringFieldUpdateOperationsInput | string
     nguoiban?: UserUpdateOneRequiredWithoutSanPhamNestedInput
+    loai?: LoaiSanPhamUpdateOneRequiredWithoutSanPhamNestedInput
     phuongtien?: PhuongTienUpdateManyWithoutSanphamNestedInput
   }
 
@@ -16819,7 +17945,6 @@ export namespace Prisma {
     mota?: NullableStringFieldUpdateOperationsInput | string | null
     gia?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     hinhanh?: NullableStringFieldUpdateOperationsInput | string | null
-    loaiID?: IntFieldUpdateOperationsInput | number
     ngaytao?: DateTimeFieldUpdateOperationsInput | Date | string
     ngaycapnhat?: DateTimeFieldUpdateOperationsInput | Date | string
     trangthai?: StringFieldUpdateOperationsInput | string
@@ -16836,6 +17961,41 @@ export namespace Prisma {
     ngaytao?: DateTimeFieldUpdateOperationsInput | Date | string
     ngaycapnhat?: DateTimeFieldUpdateOperationsInput | Date | string
     trangthai?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type LoaiSanPhamCreateInput = {
+    ten: string
+    sanPham?: SanPhamCreateNestedManyWithoutLoaiInput
+  }
+
+  export type LoaiSanPhamUncheckedCreateInput = {
+    id?: number
+    ten: string
+    sanPham?: SanPhamUncheckedCreateNestedManyWithoutLoaiInput
+  }
+
+  export type LoaiSanPhamUpdateInput = {
+    ten?: StringFieldUpdateOperationsInput | string
+    sanPham?: SanPhamUpdateManyWithoutLoaiNestedInput
+  }
+
+  export type LoaiSanPhamUncheckedUpdateInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    ten?: StringFieldUpdateOperationsInput | string
+    sanPham?: SanPhamUncheckedUpdateManyWithoutLoaiNestedInput
+  }
+
+  export type LoaiSanPhamCreateManyInput = {
+    ten: string
+  }
+
+  export type LoaiSanPhamUpdateManyMutationInput = {
+    ten?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type LoaiSanPhamUncheckedUpdateManyInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    ten?: StringFieldUpdateOperationsInput | string
   }
 
   export type IntFilter<$PrismaModel = never> = {
@@ -17611,6 +18771,11 @@ export namespace Prisma {
     not?: NestedDecimalFilter<$PrismaModel> | Decimal | DecimalJsLike | number | string
   }
 
+  export type LoaiSanPhamScalarRelationFilter = {
+    is?: LoaiSanPhamWhereInput
+    isNot?: LoaiSanPhamWhereInput
+  }
+
   export type SanPhamCountOrderByAggregateInput = {
     id?: SortOrder
     ten?: SortOrder
@@ -17678,6 +18843,29 @@ export namespace Prisma {
     _sum?: NestedDecimalFilter<$PrismaModel>
     _min?: NestedDecimalFilter<$PrismaModel>
     _max?: NestedDecimalFilter<$PrismaModel>
+  }
+
+  export type LoaiSanPhamCountOrderByAggregateInput = {
+    id?: SortOrder
+    ten?: SortOrder
+  }
+
+  export type LoaiSanPhamAvgOrderByAggregateInput = {
+    id?: SortOrder
+  }
+
+  export type LoaiSanPhamMaxOrderByAggregateInput = {
+    id?: SortOrder
+    ten?: SortOrder
+  }
+
+  export type LoaiSanPhamMinOrderByAggregateInput = {
+    id?: SortOrder
+    ten?: SortOrder
+  }
+
+  export type LoaiSanPhamSumOrderByAggregateInput = {
+    id?: SortOrder
   }
 
   export type BaivietCreateNestedManyWithoutTacgiaInput = {
@@ -19020,6 +20208,12 @@ export namespace Prisma {
     connect?: UserWhereUniqueInput
   }
 
+  export type LoaiSanPhamCreateNestedOneWithoutSanPhamInput = {
+    create?: XOR<LoaiSanPhamCreateWithoutSanPhamInput, LoaiSanPhamUncheckedCreateWithoutSanPhamInput>
+    connectOrCreate?: LoaiSanPhamCreateOrConnectWithoutSanPhamInput
+    connect?: LoaiSanPhamWhereUniqueInput
+  }
+
   export type PhuongTienCreateNestedManyWithoutSanphamInput = {
     create?: XOR<PhuongTienCreateWithoutSanphamInput, PhuongTienUncheckedCreateWithoutSanphamInput> | PhuongTienCreateWithoutSanphamInput[] | PhuongTienUncheckedCreateWithoutSanphamInput[]
     connectOrCreate?: PhuongTienCreateOrConnectWithoutSanphamInput | PhuongTienCreateOrConnectWithoutSanphamInput[]
@@ -19050,6 +20244,14 @@ export namespace Prisma {
     update?: XOR<XOR<UserUpdateToOneWithWhereWithoutSanPhamInput, UserUpdateWithoutSanPhamInput>, UserUncheckedUpdateWithoutSanPhamInput>
   }
 
+  export type LoaiSanPhamUpdateOneRequiredWithoutSanPhamNestedInput = {
+    create?: XOR<LoaiSanPhamCreateWithoutSanPhamInput, LoaiSanPhamUncheckedCreateWithoutSanPhamInput>
+    connectOrCreate?: LoaiSanPhamCreateOrConnectWithoutSanPhamInput
+    upsert?: LoaiSanPhamUpsertWithoutSanPhamInput
+    connect?: LoaiSanPhamWhereUniqueInput
+    update?: XOR<XOR<LoaiSanPhamUpdateToOneWithWhereWithoutSanPhamInput, LoaiSanPhamUpdateWithoutSanPhamInput>, LoaiSanPhamUncheckedUpdateWithoutSanPhamInput>
+  }
+
   export type PhuongTienUpdateManyWithoutSanphamNestedInput = {
     create?: XOR<PhuongTienCreateWithoutSanphamInput, PhuongTienUncheckedCreateWithoutSanphamInput> | PhuongTienCreateWithoutSanphamInput[] | PhuongTienUncheckedCreateWithoutSanphamInput[]
     connectOrCreate?: PhuongTienCreateOrConnectWithoutSanphamInput | PhuongTienCreateOrConnectWithoutSanphamInput[]
@@ -19076,6 +20278,48 @@ export namespace Prisma {
     update?: PhuongTienUpdateWithWhereUniqueWithoutSanphamInput | PhuongTienUpdateWithWhereUniqueWithoutSanphamInput[]
     updateMany?: PhuongTienUpdateManyWithWhereWithoutSanphamInput | PhuongTienUpdateManyWithWhereWithoutSanphamInput[]
     deleteMany?: PhuongTienScalarWhereInput | PhuongTienScalarWhereInput[]
+  }
+
+  export type SanPhamCreateNestedManyWithoutLoaiInput = {
+    create?: XOR<SanPhamCreateWithoutLoaiInput, SanPhamUncheckedCreateWithoutLoaiInput> | SanPhamCreateWithoutLoaiInput[] | SanPhamUncheckedCreateWithoutLoaiInput[]
+    connectOrCreate?: SanPhamCreateOrConnectWithoutLoaiInput | SanPhamCreateOrConnectWithoutLoaiInput[]
+    createMany?: SanPhamCreateManyLoaiInputEnvelope
+    connect?: SanPhamWhereUniqueInput | SanPhamWhereUniqueInput[]
+  }
+
+  export type SanPhamUncheckedCreateNestedManyWithoutLoaiInput = {
+    create?: XOR<SanPhamCreateWithoutLoaiInput, SanPhamUncheckedCreateWithoutLoaiInput> | SanPhamCreateWithoutLoaiInput[] | SanPhamUncheckedCreateWithoutLoaiInput[]
+    connectOrCreate?: SanPhamCreateOrConnectWithoutLoaiInput | SanPhamCreateOrConnectWithoutLoaiInput[]
+    createMany?: SanPhamCreateManyLoaiInputEnvelope
+    connect?: SanPhamWhereUniqueInput | SanPhamWhereUniqueInput[]
+  }
+
+  export type SanPhamUpdateManyWithoutLoaiNestedInput = {
+    create?: XOR<SanPhamCreateWithoutLoaiInput, SanPhamUncheckedCreateWithoutLoaiInput> | SanPhamCreateWithoutLoaiInput[] | SanPhamUncheckedCreateWithoutLoaiInput[]
+    connectOrCreate?: SanPhamCreateOrConnectWithoutLoaiInput | SanPhamCreateOrConnectWithoutLoaiInput[]
+    upsert?: SanPhamUpsertWithWhereUniqueWithoutLoaiInput | SanPhamUpsertWithWhereUniqueWithoutLoaiInput[]
+    createMany?: SanPhamCreateManyLoaiInputEnvelope
+    set?: SanPhamWhereUniqueInput | SanPhamWhereUniqueInput[]
+    disconnect?: SanPhamWhereUniqueInput | SanPhamWhereUniqueInput[]
+    delete?: SanPhamWhereUniqueInput | SanPhamWhereUniqueInput[]
+    connect?: SanPhamWhereUniqueInput | SanPhamWhereUniqueInput[]
+    update?: SanPhamUpdateWithWhereUniqueWithoutLoaiInput | SanPhamUpdateWithWhereUniqueWithoutLoaiInput[]
+    updateMany?: SanPhamUpdateManyWithWhereWithoutLoaiInput | SanPhamUpdateManyWithWhereWithoutLoaiInput[]
+    deleteMany?: SanPhamScalarWhereInput | SanPhamScalarWhereInput[]
+  }
+
+  export type SanPhamUncheckedUpdateManyWithoutLoaiNestedInput = {
+    create?: XOR<SanPhamCreateWithoutLoaiInput, SanPhamUncheckedCreateWithoutLoaiInput> | SanPhamCreateWithoutLoaiInput[] | SanPhamUncheckedCreateWithoutLoaiInput[]
+    connectOrCreate?: SanPhamCreateOrConnectWithoutLoaiInput | SanPhamCreateOrConnectWithoutLoaiInput[]
+    upsert?: SanPhamUpsertWithWhereUniqueWithoutLoaiInput | SanPhamUpsertWithWhereUniqueWithoutLoaiInput[]
+    createMany?: SanPhamCreateManyLoaiInputEnvelope
+    set?: SanPhamWhereUniqueInput | SanPhamWhereUniqueInput[]
+    disconnect?: SanPhamWhereUniqueInput | SanPhamWhereUniqueInput[]
+    delete?: SanPhamWhereUniqueInput | SanPhamWhereUniqueInput[]
+    connect?: SanPhamWhereUniqueInput | SanPhamWhereUniqueInput[]
+    update?: SanPhamUpdateWithWhereUniqueWithoutLoaiInput | SanPhamUpdateWithWhereUniqueWithoutLoaiInput[]
+    updateMany?: SanPhamUpdateManyWithWhereWithoutLoaiInput | SanPhamUpdateManyWithWhereWithoutLoaiInput[]
+    deleteMany?: SanPhamScalarWhereInput | SanPhamScalarWhereInput[]
   }
 
   export type NestedIntFilter<$PrismaModel = never> = {
@@ -19580,10 +20824,10 @@ export namespace Prisma {
     mota?: string | null
     gia: Decimal | DecimalJsLike | number | string
     hinhanh?: string | null
-    loaiID: number
     ngaytao?: Date | string
     ngaycapnhat?: Date | string
     trangthai?: string
+    loai: LoaiSanPhamCreateNestedOneWithoutSanPhamInput
     phuongtien?: PhuongTienCreateNestedManyWithoutSanphamInput
   }
 
@@ -20850,11 +22094,11 @@ export namespace Prisma {
     mota?: string | null
     gia: Decimal | DecimalJsLike | number | string
     hinhanh?: string | null
-    loaiID: number
     ngaytao?: Date | string
     ngaycapnhat?: Date | string
     trangthai?: string
     nguoiban: UserCreateNestedOneWithoutSanPhamInput
+    loai: LoaiSanPhamCreateNestedOneWithoutSanPhamInput
   }
 
   export type SanPhamUncheckedCreateWithoutPhuongtienInput = {
@@ -20979,11 +22223,11 @@ export namespace Prisma {
     mota?: NullableStringFieldUpdateOperationsInput | string | null
     gia?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     hinhanh?: NullableStringFieldUpdateOperationsInput | string | null
-    loaiID?: IntFieldUpdateOperationsInput | number
     ngaytao?: DateTimeFieldUpdateOperationsInput | Date | string
     ngaycapnhat?: DateTimeFieldUpdateOperationsInput | Date | string
     trangthai?: StringFieldUpdateOperationsInput | string
     nguoiban?: UserUpdateOneRequiredWithoutSanPhamNestedInput
+    loai?: LoaiSanPhamUpdateOneRequiredWithoutSanPhamNestedInput
   }
 
   export type SanPhamUncheckedUpdateWithoutPhuongtienInput = {
@@ -22445,6 +23689,20 @@ export namespace Prisma {
     create: XOR<UserCreateWithoutSanPhamInput, UserUncheckedCreateWithoutSanPhamInput>
   }
 
+  export type LoaiSanPhamCreateWithoutSanPhamInput = {
+    ten: string
+  }
+
+  export type LoaiSanPhamUncheckedCreateWithoutSanPhamInput = {
+    id?: number
+    ten: string
+  }
+
+  export type LoaiSanPhamCreateOrConnectWithoutSanPhamInput = {
+    where: LoaiSanPhamWhereUniqueInput
+    create: XOR<LoaiSanPhamCreateWithoutSanPhamInput, LoaiSanPhamUncheckedCreateWithoutSanPhamInput>
+  }
+
   export type PhuongTienCreateWithoutSanphamInput = {
     url: string
     loai: string
@@ -22533,6 +23791,26 @@ export namespace Prisma {
     baocaobaiviet?: BaivietReportUncheckedUpdateManyWithoutNguoidungNestedInput
   }
 
+  export type LoaiSanPhamUpsertWithoutSanPhamInput = {
+    update: XOR<LoaiSanPhamUpdateWithoutSanPhamInput, LoaiSanPhamUncheckedUpdateWithoutSanPhamInput>
+    create: XOR<LoaiSanPhamCreateWithoutSanPhamInput, LoaiSanPhamUncheckedCreateWithoutSanPhamInput>
+    where?: LoaiSanPhamWhereInput
+  }
+
+  export type LoaiSanPhamUpdateToOneWithWhereWithoutSanPhamInput = {
+    where?: LoaiSanPhamWhereInput
+    data: XOR<LoaiSanPhamUpdateWithoutSanPhamInput, LoaiSanPhamUncheckedUpdateWithoutSanPhamInput>
+  }
+
+  export type LoaiSanPhamUpdateWithoutSanPhamInput = {
+    ten?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type LoaiSanPhamUncheckedUpdateWithoutSanPhamInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    ten?: StringFieldUpdateOperationsInput | string
+  }
+
   export type PhuongTienUpsertWithWhereUniqueWithoutSanphamInput = {
     where: PhuongTienWhereUniqueInput
     update: XOR<PhuongTienUpdateWithoutSanphamInput, PhuongTienUncheckedUpdateWithoutSanphamInput>
@@ -22547,6 +23825,56 @@ export namespace Prisma {
   export type PhuongTienUpdateManyWithWhereWithoutSanphamInput = {
     where: PhuongTienScalarWhereInput
     data: XOR<PhuongTienUpdateManyMutationInput, PhuongTienUncheckedUpdateManyWithoutSanphamInput>
+  }
+
+  export type SanPhamCreateWithoutLoaiInput = {
+    ten: string
+    mota?: string | null
+    gia: Decimal | DecimalJsLike | number | string
+    hinhanh?: string | null
+    ngaytao?: Date | string
+    ngaycapnhat?: Date | string
+    trangthai?: string
+    nguoiban: UserCreateNestedOneWithoutSanPhamInput
+    phuongtien?: PhuongTienCreateNestedManyWithoutSanphamInput
+  }
+
+  export type SanPhamUncheckedCreateWithoutLoaiInput = {
+    id?: number
+    ten: string
+    mota?: string | null
+    gia: Decimal | DecimalJsLike | number | string
+    hinhanh?: string | null
+    nguoibanID: number
+    ngaytao?: Date | string
+    ngaycapnhat?: Date | string
+    trangthai?: string
+    phuongtien?: PhuongTienUncheckedCreateNestedManyWithoutSanphamInput
+  }
+
+  export type SanPhamCreateOrConnectWithoutLoaiInput = {
+    where: SanPhamWhereUniqueInput
+    create: XOR<SanPhamCreateWithoutLoaiInput, SanPhamUncheckedCreateWithoutLoaiInput>
+  }
+
+  export type SanPhamCreateManyLoaiInputEnvelope = {
+    data: SanPhamCreateManyLoaiInput | SanPhamCreateManyLoaiInput[]
+  }
+
+  export type SanPhamUpsertWithWhereUniqueWithoutLoaiInput = {
+    where: SanPhamWhereUniqueInput
+    update: XOR<SanPhamUpdateWithoutLoaiInput, SanPhamUncheckedUpdateWithoutLoaiInput>
+    create: XOR<SanPhamCreateWithoutLoaiInput, SanPhamUncheckedCreateWithoutLoaiInput>
+  }
+
+  export type SanPhamUpdateWithWhereUniqueWithoutLoaiInput = {
+    where: SanPhamWhereUniqueInput
+    data: XOR<SanPhamUpdateWithoutLoaiInput, SanPhamUncheckedUpdateWithoutLoaiInput>
+  }
+
+  export type SanPhamUpdateManyWithWhereWithoutLoaiInput = {
+    where: SanPhamScalarWhereInput
+    data: XOR<SanPhamUpdateManyMutationInput, SanPhamUncheckedUpdateManyWithoutLoaiInput>
   }
 
   export type BaivietCreateManyTacgiaInput = {
@@ -22939,10 +24267,10 @@ export namespace Prisma {
     mota?: NullableStringFieldUpdateOperationsInput | string | null
     gia?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     hinhanh?: NullableStringFieldUpdateOperationsInput | string | null
-    loaiID?: IntFieldUpdateOperationsInput | number
     ngaytao?: DateTimeFieldUpdateOperationsInput | Date | string
     ngaycapnhat?: DateTimeFieldUpdateOperationsInput | Date | string
     trangthai?: StringFieldUpdateOperationsInput | string
+    loai?: LoaiSanPhamUpdateOneRequiredWithoutSanPhamNestedInput
     phuongtien?: PhuongTienUpdateManyWithoutSanphamNestedInput
   }
 
@@ -23459,6 +24787,54 @@ export namespace Prisma {
     loai?: StringFieldUpdateOperationsInput | string
     baivietId?: IntFieldUpdateOperationsInput | number
     noidung?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type SanPhamCreateManyLoaiInput = {
+    ten: string
+    mota?: string | null
+    gia: Decimal | DecimalJsLike | number | string
+    hinhanh?: string | null
+    nguoibanID: number
+    ngaytao?: Date | string
+    ngaycapnhat?: Date | string
+    trangthai?: string
+  }
+
+  export type SanPhamUpdateWithoutLoaiInput = {
+    ten?: StringFieldUpdateOperationsInput | string
+    mota?: NullableStringFieldUpdateOperationsInput | string | null
+    gia?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    hinhanh?: NullableStringFieldUpdateOperationsInput | string | null
+    ngaytao?: DateTimeFieldUpdateOperationsInput | Date | string
+    ngaycapnhat?: DateTimeFieldUpdateOperationsInput | Date | string
+    trangthai?: StringFieldUpdateOperationsInput | string
+    nguoiban?: UserUpdateOneRequiredWithoutSanPhamNestedInput
+    phuongtien?: PhuongTienUpdateManyWithoutSanphamNestedInput
+  }
+
+  export type SanPhamUncheckedUpdateWithoutLoaiInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    ten?: StringFieldUpdateOperationsInput | string
+    mota?: NullableStringFieldUpdateOperationsInput | string | null
+    gia?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    hinhanh?: NullableStringFieldUpdateOperationsInput | string | null
+    nguoibanID?: IntFieldUpdateOperationsInput | number
+    ngaytao?: DateTimeFieldUpdateOperationsInput | Date | string
+    ngaycapnhat?: DateTimeFieldUpdateOperationsInput | Date | string
+    trangthai?: StringFieldUpdateOperationsInput | string
+    phuongtien?: PhuongTienUncheckedUpdateManyWithoutSanphamNestedInput
+  }
+
+  export type SanPhamUncheckedUpdateManyWithoutLoaiInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    ten?: StringFieldUpdateOperationsInput | string
+    mota?: NullableStringFieldUpdateOperationsInput | string | null
+    gia?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    hinhanh?: NullableStringFieldUpdateOperationsInput | string | null
+    nguoibanID?: IntFieldUpdateOperationsInput | number
+    ngaytao?: DateTimeFieldUpdateOperationsInput | Date | string
+    ngaycapnhat?: DateTimeFieldUpdateOperationsInput | Date | string
+    trangthai?: StringFieldUpdateOperationsInput | string
   }
 
 

@@ -16,7 +16,7 @@ export default function NavbarClient() {
             alt="Huriya Logo" 
             className="h-20 w-auto"  // điều chỉnh kích thước ảnh
           />
-          <div  className="text-2xl sm:text-3xl font-bold text-primary font-mono tracking-wide">Furiya</div>
+          <div  className="text-2xl sm:text-3xl font-bold text-primary font-mono tracking-wide">DNC</div>
         </Link>
 
         {/* Desktop Navigation (hidden on small screens) */}

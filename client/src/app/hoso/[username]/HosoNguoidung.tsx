@@ -4,13 +4,11 @@ import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import CardBaiViet from "@/components/BaiViet/CardBaiViet";
 import { useUser } from "@clerk/nextjs";
-import { format } from "date-fns";
 import { toast } from "react-hot-toast";
 import {
   capnhatHoso,
   toggleFollow,
   LayHoSoTuNguoiDung,
-  LayBaivietTuNguoiDung,
 } from "@/actions/Hoso.action";
 import { Avatar, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
@@ -21,8 +19,9 @@ import { Textarea } from "@/components/ui/textarea";
 import { MapPinIcon, LinkIcon, CalendarIcon, FileText } from "lucide-react";
 import { getFriends } from "@/actions/banbe.action";
 import NutTheoDoi from "@/components/Nut/NutTheoDoi";
-import { getAllChude } from "@/actions/Chude.action";
 import DangTaiBaiVietSheet from "@/components/BaiViet/DangTaiBaiVietSheet";
+import { format } from "date-fns";
+import { vi } from "date-fns/locale";
 
 type User = {
   id: number;
@@ -58,7 +57,7 @@ export default function HosoNguoidung({ user, baiviet, isOwner, chudeList}: Prop
     currentUser?.username === user.username ||
     currentUser?.emailAddresses[0]?.emailAddress.split("@")[0] === user.username;
 
-  const ngayThamGia = format(new Date(user.ngaytao), "MMMM yyyy");
+  const ngayThamGia = format(new Date(user.ngaytao), "MMMM yyyy", {locale: vi});
 
   // --- Danh sách bạn bè ---
   const [friends, setFriends] = useState<User[]>([]);

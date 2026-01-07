@@ -8,6 +8,10 @@ generator erd {
   output   = "./src/generated/prisma/erd.svg"
 }
 
+generator dbml {
+  provider = "prisma-dbml-generator"
+}
+
 datasource db {
   provider = "sqlserver"
   url      = env("DATABASE_URL")
@@ -191,5 +195,14 @@ model SanPham {
 
   nguoiban User @relation(fields: [nguoibanID], references: [id], onDelete: NoAction, onUpdate: NoAction)
 
+  loai LoaiSanPham @relation(fields: [loaiID], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
   phuongtien PhuongTien[] @relation("PhuongTienSanPham")
+}
+
+model LoaiSanPham {
+  id Int @id @default(autoincrement())
+
+  ten     String    @unique @db.NVarChar(255)
+  sanPham SanPham[]
 }

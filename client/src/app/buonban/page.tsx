@@ -15,6 +15,7 @@ interface Product {
   sellerName?: string;
   sellerClerkId?: string;
   loaiID?: number;
+  loaiTen?: string;
   isFeatured?: boolean;
   rating?: number;
 }
@@ -72,7 +73,7 @@ export default function MarketplacePage() {
       });
   }, [selectedCategoryId]);
 
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     const { name, value } = e.target;
     setNewProduct((prev) => ({
       ...prev,
@@ -244,15 +245,19 @@ export default function MarketplacePage() {
               onChange={handleInputChange}
               className="w-full mb-2 p-2 border rounded"
             />
-             {/* LoaiID input hidden as per user request  */}
-             <input
-              type="number"
+            <select
               name="loaiID"
-              placeholder="Loại sản phẩm (ID)"
               value={newProduct.loaiID || ""}
               onChange={handleInputChange}
               className="w-full mb-2 p-2 border rounded"
-            /> 
+            >
+              <option value="">-- Chọn loại sản phẩm --</option>
+              {categories.map((category) => (
+                <option key={category.id} value={category.id}>
+                  {category.ten}
+                </option>
+              ))}
+            </select>
           
             <textarea
               name="description"
@@ -330,14 +335,15 @@ export default function MarketplacePage() {
               <div className="font-semibold text-lg">
                 {(product.price ?? 0).toLocaleString("vi-VN")} đ
               </div>
-              <div className="text-sm font-medium flex items-center">
-                {product.title}
-                <div className="ml-2 flex">
+              <div>
+                <div className="text-sm font-medium">Tên sản phẩm: {product.title}</div>
+                {/* <div className="text-xs text-gray-600">Loại sản phẩm: {product.loaiTen || "Chưa có"}</div> */}
+                <div className="flex mt-1">
                   {[1, 2, 3, 4, 5].map((star) => (
                     <svg
                       key={star}
                       xmlns="http://www.w3.org/2000/svg"
-                      fill={star <= (product.rating ?? 0) ? "currentColor" : "none"}
+                      fill={star <= (product.rating ?? 4) ? "currentColor" : "none"}
                       viewBox="0 0 24 24"
                       stroke="currentColor"
                       className="w-4 h-4 text-yellow-400"
@@ -409,42 +415,7 @@ export default function MarketplacePage() {
             <p className="mb-1"><strong>Người bán:</strong> {selectedProduct.sellerName || "Chưa có thông tin"}</p>
             <p className="mb-1"><strong>Giá bán:</strong> {selectedProduct.price}</p>
           
-            <p className="mb-4"><strong>Thông tin sản phẩm:</strong> {selectedProduct.description}</p>
-            <button
-              onClick={() => {
-                if (!selectedProduct) {
-                  alert("Lỗi: Không có sản phẩm được chọn để thêm vào giỏ hàng.");
-                  return;
-                }
-                console.log("Selected product to add:", selectedProduct);
-                // Add product to cart in localStorage
-                const cartStr = localStorage.getItem("cart");
-                let cart = cartStr ? JSON.parse(cartStr) : [];
-                const existingIndex = cart.findIndex((item: any) => item.id === selectedProduct.id);
-                if (existingIndex >= 0) {
-                  cart[existingIndex].quantity += 1;
-                } else {
-                  // Ensure all required fields are present
-                  const productToAdd = {
-                    id: selectedProduct.id,
-                    title: selectedProduct.title || "Không có tên",
-                    price: selectedProduct.price || 0,
-                    imageUrl: selectedProduct.imageUrl || "/default-image.png",
-                    quantity: 1,
-                  };
-                  cart.push(productToAdd);
-                }
-                console.log("Cart before setItem:", cart);
-                localStorage.setItem("cart", JSON.stringify(cart));
-                console.log("Cart after setItem:", localStorage.getItem("cart"));
-                // Dispatch custom event to notify other components
-                window.dispatchEvent(new Event("cartUpdated"));
-                alert("Đã thêm sản phẩm vào giỏ hàng");
-              }}
-              className="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 transition"
-            >
-              Thêm vào giỏ hàng
-            </button>
+            <p className="mb-4"><strong>Thông tin sản phẩm:</strong> {selectedProduct.description}</p>        
             {selectedProduct.sellerClerkId && selectedProduct.sellerClerkId !== user?.id && (
               <button
                 onClick={() => router.push(`/tinnhan/t/${selectedProduct.sellerClerkId}`)}

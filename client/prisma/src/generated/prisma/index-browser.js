@@ -236,6 +236,11 @@ exports.Prisma.SanPhamScalarFieldEnum = {
   trangthai: 'trangthai'
 };
 
+exports.Prisma.LoaiSanPhamScalarFieldEnum = {
+  id: 'id',
+  ten: 'ten'
+};
+
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -259,7 +264,8 @@ exports.Prisma.ModelName = {
   Chude: 'Chude',
   TinNhan: 'TinNhan',
   BaivietReport: 'BaivietReport',
-  SanPham: 'SanPham'
+  SanPham: 'SanPham',
+  LoaiSanPham: 'LoaiSanPham'
 };
 
 /**

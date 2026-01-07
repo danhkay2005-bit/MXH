@@ -1,0 +1,235 @@
+//// ------------------------------------------------------
+//// THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+//// ------------------------------------------------------
+
+Table User {
+  id Int [pk, increment]
+  email String [unique, not null]
+  username String [unique, not null]
+  clerkId String [unique, not null]
+  ten String
+  tieusu String
+  hinhanh String
+  diachi String
+  website String
+  ngaytao DateTime [default: `now()`, not null]
+  ngaycapnhat DateTime [default: `now()`, not null]
+  baiviet Baiviet [not null]
+  binhluan Binhluan [not null]
+  dangtheodoi Theodoi [not null]
+  nguoitheodoi Theodoi [not null]
+  thongbao Thongbao [not null]
+  thongbaoDaTao Thongbao [not null]
+  yeuthichBai YeuthichBaiviet [not null]
+  yeuthichAnh YeuthichPhuongTien [not null]
+  guiTinNhan TinNhan [not null]
+  nhanTinNhan TinNhan [not null]
+  baocaobaiviet BaivietReport [not null]
+  SanPham SanPham [not null]
+}
+
+Table Binhluan {
+  id Int [pk, increment]
+  noidung String [not null]
+  baivietID Int
+  tacgiaID Int [not null]
+  phuongtienID Int
+  ngaytao DateTime [default: `now()`, not null]
+  ngaycapnhat DateTime [default: `now()`, not null]
+  baiviet Baiviet
+  tacgia User [not null]
+  phuongtien PhuongTien
+  thongbao Thongbao [not null]
+}
+
+Table Theodoi {
+  id Int [pk, increment]
+  nguoidangtheodoiID Int [not null]
+  nguoitheodoiID Int [not null]
+  ngaytao DateTime [default: `now()`, not null]
+  nguoiTheoDoi User [not null]
+  nguoiDuocTheoDoi User [not null]
+
+  indexes {
+    (nguoidangtheodoiID, nguoitheodoiID) [unique]
+  }
+}
+
+Table Baiviet {
+  id Int [pk, increment]
+  tacgiaID Int [not null]
+  noidung String
+  phuongtien PhuongTien [not null]
+  ngaytao DateTime [default: `now()`, not null]
+  ngaycapnhat DateTime [default: `now()`, not null]
+  chudeID Int [not null]
+  congkhai Boolean [not null, default: true]
+  chude Chude [not null]
+  tacgia User [not null]
+  binhluan Binhluan [not null]
+  thongbao Thongbao [not null]
+  yeuthich YeuthichBaiviet [not null]
+  baocaobaiviet BaivietReport [not null]
+}
+
+Table PhuongTien {
+  id Int [pk, increment]
+  url String [not null]
+  loai String [not null]
+  baiviet Baiviet [not null]
+  baivietId Int [not null]
+  noidung String
+  sanphamId Int
+  sanpham SanPham
+  Binhluan Binhluan [not null]
+  Yeuthich YeuthichPhuongTien [not null]
+}
+
+Table YeuthichBaiviet {
+  id Int [pk, increment]
+  nguoidungID Int [not null]
+  baivietID Int [not null]
+  ngaytao DateTime [default: `now()`, not null]
+  nguoidung User [not null]
+  baiviet Baiviet [not null]
+  Thongbao Thongbao [not null]
+
+  indexes {
+    (nguoidungID, baivietID) [unique]
+  }
+}
+
+Table YeuthichPhuongTien {
+  id Int [pk, increment]
+  nguoidungID Int [not null]
+  phuongtienID Int [not null]
+  ngaytao DateTime [default: `now()`, not null]
+  nguoidung User [not null]
+  phuongtien PhuongTien [not null]
+  Thongbao Thongbao [not null]
+
+  indexes {
+    (nguoidungID, phuongtienID) [unique]
+  }
+}
+
+Table Thongbao {
+  id Int [pk, increment]
+  nguoidungID Int [not null]
+  nguoitaoID Int [not null]
+  noidung String
+  baivietID Int
+  binhluanID Int
+  yeuthichAnhID Int
+  yeuthichBaiID Int
+  yeuthichBinhLuanID Int
+  loai String
+  ngaytao DateTime [default: `now()`, not null]
+  ngaycapnhat DateTime [default: `now()`, not null]
+  daXem Boolean [not null, default: false]
+  baiviet Baiviet
+  binhluan Binhluan
+  nguoidung User [not null]
+  nguoitao User [not null]
+  yeuthichAnh YeuthichPhuongTien
+  yeuthichBai YeuthichBaiviet
+}
+
+Table Chude {
+  id Int [pk, increment]
+  ten String [unique, not null]
+  baiviet Baiviet [not null]
+}
+
+Table TinNhan {
+  id Int [pk, increment]
+  nguoiGuiId String [not null]
+  nguoiGui User [not null]
+  nguoiNhanId String [not null]
+  nguoiNhan User [not null]
+  noidung String [not null]
+  ngaytao DateTime [default: `now()`, not null]
+  imageBase64 String
+}
+
+Table BaivietReport {
+  id Int [pk, increment]
+  baiviet Baiviet [not null]
+  baivietId Int [not null]
+  nguoidung User [not null]
+  nguoidungId Int [not null]
+  lydo String [not null]
+  ngaybaocao DateTime [default: `now()`, not null]
+}
+
+Table SanPham {
+  id Int [pk, increment]
+  ten String [not null]
+  mota String
+  gia Decimal [not null]
+  hinhanh String
+  loaiID Int [not null]
+  nguoibanID Int [not null]
+  ngaytao DateTime [default: `now()`, not null]
+  ngaycapnhat DateTime [default: `now()`, not null]
+  trangthai String [not null, default: 'dangban']
+  nguoiban User [not null]
+  loai LoaiSanPham [not null]
+  phuongtien PhuongTien [not null]
+}
+
+Table LoaiSanPham {
+  id Int [pk, increment]
+  ten String [unique, not null]
+  sanPham SanPham [not null]
+}
+
+Ref: Binhluan.baivietID > Baiviet.id [delete: Cascade]
+
+Ref: Binhluan.tacgiaID > User.id [delete: No Action]
+
+Ref: Binhluan.phuongtienID > PhuongTien.id [delete: No Action]
+
+Ref: Theodoi.nguoidangtheodoiID > User.id
+
+Ref: Theodoi.nguoitheodoiID > User.id
+
+Ref: Baiviet.chudeID > Chude.id [delete: Cascade]
+
+Ref: Baiviet.tacgiaID > User.id [delete: Cascade]
+
+Ref: PhuongTien.baivietId > Baiviet.id
+
+Ref: PhuongTien.sanphamId > SanPham.id
+
+Ref: YeuthichBaiviet.nguoidungID > User.id [delete: No Action]
+
+Ref: YeuthichBaiviet.baivietID > Baiviet.id [delete: No Action]
+
+Ref: YeuthichPhuongTien.nguoidungID > User.id [delete: No Action]
+
+Ref: YeuthichPhuongTien.phuongtienID > PhuongTien.id [delete: No Action]
+
+Ref: Thongbao.baivietID > Baiviet.id [delete: No Action]
+
+Ref: Thongbao.binhluanID > Binhluan.id [delete: No Action]
+
+Ref: Thongbao.nguoidungID > User.id [delete: Cascade]
+
+Ref: Thongbao.nguoitaoID > User.id [delete: Cascade]
+
+Ref: Thongbao.yeuthichAnhID > YeuthichPhuongTien.id [delete: No Action]
+
+Ref: Thongbao.yeuthichBaiID > YeuthichBaiviet.id [delete: No Action]
+
+Ref: TinNhan.nguoiGuiId > User.clerkId [delete: No Action]
+
+Ref: TinNhan.nguoiNhanId > User.clerkId [delete: No Action]
+
+Ref: BaivietReport.baivietId > Baiviet.id [delete: No Action]
+
+Ref: BaivietReport.nguoidungId > User.id [delete: No Action]
+
+Ref: SanPham.nguoibanID > User.id [delete: No Action]
+
+Ref: SanPham.loaiID > LoaiSanPham.id [delete: No Action]
